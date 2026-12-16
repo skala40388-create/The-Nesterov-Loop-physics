@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Физика в мёртвой петле | Проект</title>
+
+<style>
+:root {
+  --bg: #f5f8fb;
+  --white: #ffffff;
+  --blue: #287db5;
+  --navy: #203d56;
+  --sky: #e4f2fb;
+  --orange: #f0a15b;
+  --text: #283d50;
+  --muted: #718394;
+  --line: #e0e9ef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  background: white;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  color: var(--navy);
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.header-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  gap: 27px;
+  padding: 14px 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  text-decoration: none;
+  color: #53687a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.hero {
+  min-height: 560px;
+  background:
+  linear-gradient(90deg,rgba(17,44,66,.91),rgba(17,44,66,.15)),
+  url("https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=1800");
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+
+.hero-content {
+  max-width: 700px;
+  color: white;
+}
+
+.pill {
+  display: inline-block;
+  background: #dceef9;
+  color: #2674a8;
+  border-radius: 30px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 17px;
+}
+
+.hero .pill {
+  background: rgba(255,255,255,.2);
+  color: white;
+  border: 1px solid rgba(255,255,255,.4);
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,72px);
+  line-height: 1.07;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #ffbf78;
+}
+
+.hero p {
+  max-width: 580px;
+  font-size: 17px;
+  color: #e4edf5;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 23px;
+  background: #f1a45e;
+  color: #263b4d;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 25px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: #ffc98f;
+  transform: translateY(-3px);
+}
+
+section {
+  max-width: 1120px;
+  padding: 75px 22px;
+  margin: auto;
+}
+
+.section-top {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+h2 {
+  font-size: clamp(28px,5vw,39px);
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 14px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.lead {
+  font-size: 17px;
+  color: #5e7181;
+  max-width: 750px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(32,61,86,.035);
+  margin-bottom: 20px;
+}
+
+.grid .card {
+  margin-bottom: 0;
+}
+
+.card:hover {
+  border-color: #b7d8ed;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.photo {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  display: block;
+  border-radius: 13px;
+  margin-bottom: 16px;
+  background: #e4edf3;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.split img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.fact {
+  background: #e5f2fa;
+  border-radius: 13px;
+  padding: 22px;
+  margin: 25px 0;
+  border-left: 5px solid var(--blue);
+}
+
+.fact.orange {
+  background: #fff0e1;
+  border-color: var(--orange);
+}
+
+.fact strong {
+  display: block;
+  color: var(--blue);
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.fact.orange strong {
+  color: #b56b30;
+}
+
+.dark-panel {
+  background: var(--navy);
+  color: white;
+  border-radius: 19px;
+  padding: 35px;
+  margin: 25px 0;
+}
+
+.dark-panel h3 {
+  color: #a9d8f6;
+}
+
+.dark-panel .formula {
+  background: rgba(255,255,255,.09);
+  color: #ffca8b;
+}
+
+.formula-card {
+  background: #e9f5fc;
+  border: 1px solid #d2e8f5;
+  padding: 22px;
+  border-radius: 13px;
+  text-align: center;
+  margin: 17px 0;
+}
+
+.formula {
+  font-size: clamp(24px,4vw,32px);
+  font-weight: bold;
+  color: #287db5;
+  margin: 10px 0;
+}
+
+.formula-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.timeline {
+  border-left: 3px solid #b9dced;
+  padding-left: 26px;
+  margin-left: 9px;
+}
+
+.timeline-item {
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: -34px;
+  top: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid white;
+}
+
+.timeline-item strong {
+  color: var(--blue);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.stat {
+  padding: 18px 10px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+.stat b {
+  display: block;
+  font-size: 24px;
+  color: var(--blue);
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+.diagram {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+
+.diagram svg {
+  width: 100%;
+  max-width: 480px;
+  display: block;
+  margin: auto;
+}
+
+.loop {
+  fill: none;
+  stroke: #328ac1;
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+}
+
+.aircraft {
+  animation: circle 8s linear infinite;
+  transform-origin: 200px 160px;
+}
+
+@keyframes circle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.calculator {
+  background: #e8f3fa;
+  padding: 27px;
+  border-radius: 17px;
+  border: 1px solid #cfe5f3;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--blue);
+  margin: 15px 0 23px;
+}
+
+.result {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.result span {
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.result small {
+  color: var(--muted);
+}
+
+.sources a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.sources a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  background: #203d56;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+footer p {
+  color: #c5d8e6;
+  margin: 5px;
+}
+
+@media(max-width:700px) {
+  header {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 490px;
+    padding: 50px 23px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split img {
+    height: 240px;
+  }
+
+  section {
+    padding: 53px 17px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dark-panel {
+    padding: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AVIATION<span>.</span></div>
+  <div class="header-note">ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ · 10 КЛАСС</div>
+</header>
+
+<nav>
+  <a href="#history">История</a>
+  <a href="#nesterov">Нестеров</a>
+  <a href="#physics">Физика</a>
+  <a href="#forces">Силы</a>
+  <a href="#experiment">Эксперимент</a>
+  <a href="#conclusion">Выводы</a>
+</nav>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="pill">ФИЗИКА В АВИАЦИИ</div>
+
+    <h1>ФИЗИКА<br>В <span>МЁРТВОЙ ПЕТЛЕ</span></h1>
+
+    <p>
+      Как самолёт совершает полный оборот в воздухе?
+      Исследуем законы механики на примере
+      легендарной петли Петра Нестерова.
+    </p>
+
+    <a class="button" href="#history">
+      ОТКРЫТЬ ИССЛЕДОВАНИЕ →
+    </a>
+  </div>
+</div>
+
+<!-- ИСТОРИЯ -->
+
+<section id="history">
+
+  <div class="section-top">
+    <div class="eyebrow">01 — ИСТОРИЯ</div>
+    <h2>Как появилась мёртвая петля?</h2>
+
+    <p class="lead">
+      В начале XX века авиация только развивалась.
+      Многие манёвры казались невозможными.
+      Но один лётчик решил доказать обратное.
+    </p>
+  </div>
+
+  <div class="split">
+
+    <div>
+      <div class="pill">9 СЕНТЯБРЯ 1913 ГОДА</div>
+
+      <h3>Исторический полёт</h3>
+
+      <p>
+        Пётр Николаевич Нестеров первым в истории
+        авиации успешно выполнил замкнутую петлю
+        в вертикальной плоскости.
+      </p>
+
+      <p>
+        Полёт состоялся в Киеве на самолёте
+        «Ньюпор-IV». Манёвр вошёл в историю
+        под названием «петля Нестерова».
+      </p>
+
+      <div class="fact orange">
+        <strong>ИСТОРИЧЕСКИЙ ФАКТ</strong>
+        Нестеров не просто предложил идею:
+        он первым осуществил этот манёвр на практике.
+      </div>
+    </div>
+
+    <div>
+      <img class="photo"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Pyotr_Nesterov_and_the_Nieuport_IV.G_he_looped.jpg?width=900"
+      alt="Пётр Нестеров и самолёт">
+
+      <div class="caption">
+        Пётр Нестеров и авиация начала XX века.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <b>1913</b>
+      <small>Год первого выполнения петли</small>
+    </div>
+
+    <div class="stat">
+      <b>Киев</b>
+      <small>Место исторического полёта</small>
+    </div>
+
+    <div class="stat">
+      <b>Ньюпор-IV</b>
+      <small>Самолёт Нестерова</small>
+    </div>
+  </div>
+
+</section>
+
+<!-- НЕСТЕРОВ -->
+
+<section id="nesterov" style="background:#edf5fa;max-width:none;">
+
+  <div style="max-width:1076px;margin:auto">
+
+    <div class="section-top">
+      <div class="eyebrow">02 — ЧЕЛОВЕК В ИСТОРИИ</div>
+      <h2>Пётр Николаевич Нестеров</h2>
+      <p class="lead">
+        Лётчик, который изменил представления
+        о возможностях авиации.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=900"
+        alt="Самолёт в небе">
+
+        <h3>Первые шаги авиации</h3>
+
+        <p>
+          В начале XX века полёт на самолёте
+          требовал смелости и глубокого понимания
+          поведения летательного аппарата.
+        </p>
+      </div>
+
+      <div class="card">
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900"
+        alt="Самолёт в полёте">
+
+        <h3>Новый уровень пилотажа</h3>
+
+        <p>
+          Нестеров доказал, что самолёт может
+          выполнять сложные фигуры, если правильно
+          учитывать силы и движение.
+        </p>
+      </div>
+
+      <div class="card">
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1506947411487-a56738267384?w=900"
+        alt="Авиация">
+
+        <h3>Наследие</h3>
+
+        <p>
+          Его имя стало связано с одним
+          из самых известных элементов
+          высшего пилотажа.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="fact">
+      <strong>ПОЧЕМУ ЭТО ВАЖНО?</strong>
+      Петля Нестерова стала важным этапом
+      в развитии высшего пилотажа и показала,
+      что авиация открывает новые возможности.
+    </div>
+
+  </div>
+</section>
+
+<!-- ФИЗИКА -->
+
+<section id="physics">
+
+  <div class="section-top">
+    <div class="eyebrow">03 — ФИЗИЧЕСКАЯ ОСНОВА</div>
+    <h2>Физика движения по окружности</h2>
+
+    <p class="lead">
+      Чтобы понять мёртвую петлю, сначала нужно
+      разобраться, что происходит с телом,
+      движущимся по окружности.
+    </p>
+  </div>
+
+  <div class="split">
+
+    <div>
+      <h3>Центростремительное ускорение</h3>
+
+      <p>
+        Даже если скорость по модулю не меняется,
+        направление движения самолёта постоянно
+        изменяется. Поэтому возникает ускорение.
+      </p>
+
+      <div class="formula-card">
+        <div class="formula">a = v² / R</div>
+        <div class="formula-note">
+          Формула центростремительного ускорения
+        </div>
+      </div>
+
+      <p><b>Где:</b></p>
+      <ul>
+        <li>v — скорость, м/с;</li>
+        <li>R — радиус траектории, м;</li>
+        <li>a — ускорение, м/с².</li>
+      </ul>
+    </div>
+
+    <div>
+      <img class="photo"
+      src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=900"
+      alt="Самолёт на фоне неба">
+      <div class="caption">
+        Изменение направления скорости — важная
+        особенность движения по окружности.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dark-panel">
+    <div class="pill">ГЛАВНАЯ ФОРМУЛА</div>
+
+    <h3>Центростремительная сила</h3>
+
+    <p>
+      Равнодействующая всех сил, действующих на самолёт
+      в направлении центра кривизны, обеспечивает
+      необходимое центростремительное ускорение.
+    </p>
+
+    <div class="formula">F = mv² / R</div>
+
+    <p>
+      Масса, скорость и радиус траектории определяют
+      необходимую равнодействующую силу.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="pill">ВЕЛИЧИНА №1</div>
+      <h3>Скорость</h3>
+      <p>
+        Чем больше скорость, тем больше
+        центростремительное ускорение.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">ВЕЛИЧИНА №2</div>
+      <h3>Радиус</h3>
+      <p>
+        Чем меньше радиус траектории,
+        тем больше необходимое ускорение.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">ВЕЛИЧИНА №3</div>
+      <h3>Масса</h3>
+      <p>
+        Чем больше масса, тем большая
+        сила требуется при одинаковых
+        скорости и радиусе.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- СИЛЫ -->
+
+<section id="forces" style="background:#edf5fa;max-width:none;">
+
+<div style="max-width:1076px;margin:auto">
+
+  <div class="section-top">
+    <div class="eyebrow">04 — АНАЛИЗ СИЛ</div>
+    <h2>Что происходит с самолётом?</h2>
+
+    <p class="lead">
+      Рассмотрим две противоположные точки
+      вертикальной петли.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="pill">НИЖНЯЯ ТОЧКА</div>
+
+      <h3>Ускорение направлено вверх</h3>
+
+      <p>
+        Центр окружности находится над самолётом.
+        Поэтому равнодействующая сила должна
+        быть направлена вверх.
+      </p>
+
+      <div class="formula-card">
+        <div class="formula">L - mg = mv²/R</div>
+      </div>
+
+      <p class="muted">
+        Упрощённая модель, в которой подъёмная
+        сила направлена к центру траектории.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">ВЕРХНЯЯ ТОЧКА</div>
+
+      <h3>Ускорение направлено вниз</h3>
+
+      <p>
+        Центр окружности находится под самолётом.
+        Сила тяжести и направленная к центру
+        подъёмная сила складываются.
+      </p>
+
+      <div class="formula-card">
+        <div class="formula">L + mg = mv²/R</div>
+      </div>
+
+      <p class="muted">
+        Здесь направление подъёмной силы
+        принято к центру петли.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="fact orange">
+    <strong>ИНТЕРЕСНЫЙ ФАКТ</strong>
+    В разных частях петли скорость и радиус
+    кривизны могут отличаться. Поэтому
+    реальный манёвр сложнее идеальной окружности.
+  </div>
+
+</div>
+</section>
+
+<!-- СХЕМА -->
+
+<section id="scheme">
+
+  <div class="section-top">
+    <div class="eyebrow">05 — ВИЗУАЛИЗАЦИЯ</div>
+    <h2>Траектория мёртвой петли</h2>
+
+    <p class="lead">
+      Посмотри, как выглядит движение по
+      замкнутой вертикальной траектории.
+    </p>
+  </div>
+
+  <div class="diagram">
+
+    <svg viewBox="0 0 400 340">
+
+      <circle cx="200" cy="160" r="115"
+      class="loop"/>
+
+      <circle cx="200" cy="160" r="5"
+      fill="#f0a15b"/>
+
+      <line x1="200" y1="160" x2="200" y2="45"
+      stroke="#f0a15b" stroke-dasharray="5 5"/>
+
+      <text x="213" y="104"
+      fill="#203d56" font-size="15">R</text>
+
+      <text x="213" y="30"
+      fill="#287db5" font-size="12">
+      Верхняя точка
+      </text>
+
+      <text x="213" y="300"
+      fill="#287db5" font-size="12">
+      Нижняя точка
+      </text>
+
+      <text x="211" y="179"
+      fill="#203d56" font-size="12">
+      Центр
+      </text>
+
+      <g class="aircraft">
+        <path d="M190 35 L200 18 L210 35
+        L205 33 L205 49 L195 49 L195 33 Z"
+        fill="#f0a15b"/>
+      </g>
+
+    </svg>
+
+    <p class="muted" style="text-align:center">
+      Условная анимация самолёта по круговой траектории.
+    </p>
+
+  </div>
+
+  <div class="fact">
+    <strong>ОБРАТИ ВНИМАНИЕ</strong>
+    При движении по окружности ускорение всегда
+    направлено к центру кривизны, но направление
+    скорости самолёта постоянно меняется.
+  </div>
+
+</section>
+
+<!-- ЭКСПЕРИМЕНТ -->
+
+<section id="experiment" style="background:#edf5fa;max-width:none;">
+
+<div style="max-width:1076px;margin:auto">
+
+  <div class="section-top">
+    <div class="eyebrow">06 — ПРАКТИЧЕСКАЯ ЧАСТЬ</div>
+    <h2>Проведи физический эксперимент</h2>
+
+    <p class="lead">
+      Измени параметры и посмотри, как меняется
+      ускорение при движении по окружности.
+    </p>
+  </div>
+
+  <div class="calculator">
+
+    <label>
+      <b>Скорость самолёта:</b>
+      <span id="speedValue">100</span> м/с
+    </label>
+
+    <input id="speed" type="range"
+    min="20" max="200" value="100">
+
+    <label>
+      <b>Радиус траектории:</b>
+      <span id="radiusValue">100</span> м
+    </label>
+
+    <input id="radius" type="range"
+    min="30" max="300" value="100">
+
+    <div class="result">
+      <small>Центростремительное ускорение</small>
+      <br>
+      <span id="acceleration">100</span> м/с²
+    </div>
+
+    <div class="result">
+      <small>Отношение ускорения к g</small>
+      <br>
+      <span id="overload">10.19</span> g
+    </div>
+
+    <div class="result">
+      <small>Сила для условной массы 1000 кг</small>
+      <br>
+      <span id="force">100000</span> Н
+    </div>
+
+  </div>
+
+  <div class="fact orange">
+    <strong>ЗАДАНИЕ</strong>
+    Увеличь скорость в два раза, оставив
+    радиус прежним. Что произошло с ускорением?
+    Почему?
+  </div>
+
+</div>
+</section>
+
+<!-- ВЫВОДЫ -->
+
+<section id="conclusion">
+
+  <div class="section-top">
+    <div class="eyebrow">07 — РЕЗУЛЬТАТЫ</div>
+    <h2>Главные выводы исследования</h2>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="pill">01</div>
+      <h3>Механика</h3>
+      <p>
+        Мёртвая петля связана с движением
+        по криволинейной траектории.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">02</div>
+      <h3>Ускорение</h3>
+      <p>
+        Для изменения направления скорости
+        необходимо центростремительное ускорение.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">03</div>
+      <h3>Аэродинамика</h3>
+      <p>
+        Подъёмная сила и другие аэродинамические
+        силы влияют на траекторию самолёта.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="pill">04</div>
+      <h3>Перегрузка</h3>
+      <p>
+        При выполнении манёвра возникают
+        нагрузки на пилота и самолёт.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="dark-panel">
+    <div class="pill">ИТОГ ИССЛЕДОВАНИЯ</div>
+
+    <h3>Физика делает полёт возможным</h3>
+
+    <p>
+      Петля Нестерова — пример того, как
+      законы классической механики применяются
+      в авиации. Изучая этот манёвр, мы можем
+      увидеть связь между скоростью, ускорением,
+      силой тяжести и аэродинамикой.
+    </p>
+  </div>
+
+</section>
+
+<!-- ИСТОЧНИКИ -->
+
+<section id="sources">
+
+  <div class="section-top">
+    <div class="eyebrow">08 — ИНФОРМАЦИЯ</div>
+    <h2>Источники проекта</h2>
+  </div>
+
+  <div class="card sources">
+    <p>
+      1. Учебник физики за 10 класс.
+      Раздел «Динамика. Движение по окружности».
+    </p>
+
+    <p>
+      2. <a href="https://kpi.ua/en/nesterov"
+      target="_blank">
+      Киевский политехнический институт —
+      материалы о Петре Нестерове.
+      </a>
+    </p>
+
+    <p>
+      3. <a href="https://commons.wikimedia.org/wiki/Category:Pyotr_Nesterov"
+      target="_blank">
+      Wikimedia Commons — исторические
+      материалы о Нестерове.
+      </a>
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  <div class="logo" style="color:white">
+    AVIATION<span style="color:#f0a15b">.</span>
+  </div>
+
+  <p>Индивидуальный проект по физике</p>
+  <p>«Физика в мёртвой петле»</p>
+  <p>10 класс · 2026 год</p>
+</footer>
+
+<script>
+const speed = document.getElementById("speed");
+const radius = document.getElementById("radius");
+
+function calculate() {
+  const v = Number(speed.value);
+  const r = Number(radius.value);
+  const g = 9.81;
+  const m = 1000;
+
+  const a = v * v / r;
+  const n = a / g;
+  const F = m * a;
+
+  document.getElementById("speedValue").textContent = v;
+  document.getElementById("radiusValue").textContent = r;
+
+  document.getElementById("acceleration").textContent =
+    a.toFixed(2);
+
+  document.getElementById("overload").textContent =
+    n.toFixed(2);
+
+  document.getElementById("force").textContent =
+    F.toFixed(0);
+}
+
+speed.addEventListener("input", calculate);
+radius.addEventListener("input", calculate);
+
+calculate();
+</script>
+
+</body>
+  </html>
